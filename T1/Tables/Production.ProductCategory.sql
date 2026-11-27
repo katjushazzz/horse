@@ -1,0 +1,96 @@
+SET ANSI_NULLS ON
+SET QUOTED_IDENTIFIER ON
+
+CREATE TABLE [Production].[ProductCategory] (
+	[ProductCategoryID] int IDENTITY(1, 1),
+	[Name] [dbo].[Name] NOT NULL,
+	[rowguid] uniqueidentifier NOT NULL CONSTRAINT [DF_ProductCategory_rowguid] DEFAULT (newid()) ROWGUIDCOL,
+	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_ProductCategory_ModifiedDate] DEFAULT (getdate()),
+	CONSTRAINT [PK_ProductCategory_ProductCategoryID] PRIMARY KEY([ProductCategoryID]) WITH (FILLFACTOR=100) ON [PRIMARY]
+) ON [PRIMARY]
+CREATE UNIQUE INDEX [AK_ProductCategory_Name]
+ ON [Production].[ProductCategory] ([Name])
+ON [PRIMARY]
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'Unique nonclustered index.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'INDEX',
+	@level2name = N'AK_ProductCategory_Name'
+GO
+CREATE UNIQUE INDEX [AK_ProductCategory_rowguid]
+ ON [Production].[ProductCategory] ([rowguid])
+ON [PRIMARY]
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'Unique nonclustered index. Used to support replication samples.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'INDEX',
+	@level2name = N'AK_ProductCategory_rowguid'
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'High-level product categorization.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory'
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'Primary key for ProductCategory records.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'COLUMN',
+	@level2name = N'ProductCategoryID'
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'Category description.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'COLUMN',
+	@level2name = N'Name'
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'COLUMN',
+	@level2name = N'rowguid'
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'Date and time the record was last updated.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'COLUMN',
+	@level2name = N'ModifiedDate'
+GO
+EXECUTE [sp_addextendedproperty]
+	@name = N'MS_Description',
+	@value = N'Clustered index created by a primary key constraint.',
+	@level0type = 'SCHEMA',
+	@level0name = N'Production',
+	@level1type = 'TABLE',
+	@level1name = N'ProductCategory',
+	@level2type = 'INDEX',
+	@level2name = N'PK_ProductCategory_ProductCategoryID'
+GO

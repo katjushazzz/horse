@@ -1,0 +1,7 @@
+SET ANSI_NULLS ON
+SET QUOTED_IDENTIFIER ON
+
+CREATE TABLE [dbo].[Tab1] (
+	[id] int,
+	[val] int
+) ON [PRIMARY]
