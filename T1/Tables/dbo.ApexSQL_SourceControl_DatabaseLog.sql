@@ -19,6 +19,18 @@ CREATE TABLE [dbo].[ApexSQL_SourceControl_DatabaseLog] (
 	CONSTRAINT [PK_ApexSQL_SourceControl_DatabaseLog] PRIMARY KEY([ID]) WITH (FILLFACTOR=100) ON [PRIMARY]
 ) ON [PRIMARY]
  TEXTIMAGE_ON [PRIMARY]
+CREATE STATISTICS [_WA_Sys_00000006_7A521F79]
+ON [dbo].[ApexSQL_SourceControl_DatabaseLog] ([SchemaName])
+CREATE STATISTICS [_WA_Sys_00000008_7A521F79]
+ON [dbo].[ApexSQL_SourceControl_DatabaseLog] ([ObjectName])
+CREATE STATISTICS [_WA_Sys_00000009_7A521F79]
+ON [dbo].[ApexSQL_SourceControl_DatabaseLog] ([ObjectType])
+CREATE STATISTICS [_WA_Sys_0000000A_7A521F79]
+ON [dbo].[ApexSQL_SourceControl_DatabaseLog] ([NewObjectName])
+CREATE STATISTICS [_WA_Sys_0000000B_7A521F79]
+ON [dbo].[ApexSQL_SourceControl_DatabaseLog] ([ParentObjectName])
+CREATE STATISTICS [_WA_Sys_0000000C_7A521F79]
+ON [dbo].[ApexSQL_SourceControl_DatabaseLog] ([ParentObjectType])
 GO
 EXECUTE [sp_addextendedproperty]
 	@name = N'microsoft_database_tools_support',
