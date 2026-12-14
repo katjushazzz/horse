@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Sales].[vStoreWithAddresses] AS 
 SELECT 
     s.[BusinessEntityID] 
@@ -24,11 +27,6 @@ FROM [Sales].[Store] s
     INNER JOIN [Person].[AddressType] at 
     ON at.[AddressTypeID] = bea.[AddressTypeID];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Stores (including store addresses) that sell Adventure Works Cycles products to consumers.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'VIEW',
-	@level1name = N'vStoreWithAddresses'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Stores (including store addresses) that sell Adventure Works Cycles products to consumers.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'VIEW', @level1name = N'vStoreWithAddresses';
 GO

@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Person].[vAdditionalContactInfo] 
 AS 
 SELECT 
@@ -49,11 +52,6 @@ OUTER APPLY [AdditionalContactInfo].nodes(
     /ci:AdditionalContactInfo') AS ContactInfo(ref) 
 WHERE [AdditionalContactInfo] IS NOT NULL;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Displays the contact name and content from each element in the xml column AdditionalContactInfo for that person.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Person',
-	@level1type = 'VIEW',
-	@level1name = N'vAdditionalContactInfo'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Displays the contact name and content from each element in the xml column AdditionalContactInfo for that person.', @level0type = N'SCHEMA', @level0name = N'Person', @level1type = N'VIEW', @level1name = N'vAdditionalContactInfo';
 GO

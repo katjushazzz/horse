@@ -1,69 +1,29 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
 
-CREATE TABLE [Sales].[SalesReason] (
-	[SalesReasonID] int IDENTITY(1, 1),
-	[Name] [dbo].[Name] NOT NULL,
-	[ReasonType] [dbo].[Name] NOT NULL,
+CREATE TABLE [Sales].[SalesReason]
+(
+	[SalesReasonID] int IDENTITY(1, 1) NOT NULL,
+	[Name] [dbo].Name COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[ReasonType] [dbo].Name COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_SalesReason_ModifiedDate] DEFAULT (getdate()),
-	CONSTRAINT [PK_SalesReason_SalesReasonID] PRIMARY KEY([SalesReasonID]) WITH (FILLFACTOR=100) ON [PRIMARY]
-) ON [PRIMARY]
+	CONSTRAINT [PK_SalesReason_SalesReasonID] PRIMARY KEY ([SalesReasonID])
+) ON [PRIMARY];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Lookup table of customer purchase reasons.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesReason'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Lookup table of customer purchase reasons.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesReason';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Primary key for SalesReason records.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesReason',
-	@level2type = 'COLUMN',
-	@level2name = N'SalesReasonID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Primary key for SalesReason records.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesReason', @level2type = N'COLUMN', @level2name = N'SalesReasonID';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Sales reason description.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesReason',
-	@level2type = 'COLUMN',
-	@level2name = N'Name'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Sales reason description.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesReason', @level2type = N'COLUMN', @level2name = N'Name';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Category the sales reason belongs to.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesReason',
-	@level2type = 'COLUMN',
-	@level2name = N'ReasonType'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Category the sales reason belongs to.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesReason', @level2type = N'COLUMN', @level2name = N'ReasonType';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Date and time the record was last updated.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesReason',
-	@level2type = 'COLUMN',
-	@level2name = N'ModifiedDate'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Clustered index created by a primary key constraint.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesReason',
-	@level2type = 'INDEX',
-	@level2name = N'PK_SalesReason_SalesReasonID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Date and time the record was last updated.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesReason', @level2type = N'COLUMN', @level2name = N'ModifiedDate';
 GO

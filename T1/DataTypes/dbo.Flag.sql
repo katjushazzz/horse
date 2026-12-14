@@ -1,2 +1,1 @@
-CREATE TYPE [dbo].[Flag]
-FROM bit
+CREATE TYPE [dbo].[Flag] FROM bit NOT NULL;

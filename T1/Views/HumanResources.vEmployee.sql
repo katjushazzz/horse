@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [HumanResources].[vEmployee] 
 AS 
 SELECT 
@@ -40,11 +43,6 @@ FROM [HumanResources].[Employee] e
     LEFT OUTER JOIN [Person].[EmailAddress] ea
     ON p.[BusinessEntityID] = ea.[BusinessEntityID];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Employee names and addresses.',
-	@level0type = 'SCHEMA',
-	@level0name = N'HumanResources',
-	@level1type = 'VIEW',
-	@level1name = N'vEmployee'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Employee names and addresses.', @level0type = N'SCHEMA', @level0name = N'HumanResources', @level1type = N'VIEW', @level1name = N'vEmployee';
 GO

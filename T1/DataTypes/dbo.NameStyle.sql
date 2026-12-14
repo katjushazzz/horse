@@ -1,2 +1,1 @@
-CREATE TYPE [dbo].[NameStyle]
-FROM bit
+CREATE TYPE [dbo].[NameStyle] FROM bit NOT NULL;

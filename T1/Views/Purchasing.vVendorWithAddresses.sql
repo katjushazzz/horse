@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Purchasing].[vVendorWithAddresses] AS 
 SELECT 
     v.[BusinessEntityID]
@@ -24,11 +27,6 @@ FROM [Purchasing].[Vendor] v
     INNER JOIN [Person].[AddressType] at 
     ON at.[AddressTypeID] = bea.[AddressTypeID];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Vendor (company) names and addresses .',
-	@level0type = 'SCHEMA',
-	@level0name = N'Purchasing',
-	@level1type = 'VIEW',
-	@level1name = N'vVendorWithAddresses'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Vendor (company) names and addresses .', @level0type = N'SCHEMA', @level0name = N'Purchasing', @level1type = N'VIEW', @level1name = N'vVendorWithAddresses';
 GO

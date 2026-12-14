@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Purchasing].[vVendorWithContacts] AS 
 SELECT 
     v.[BusinessEntityID]
@@ -29,11 +32,6 @@ FROM [Purchasing].[Vendor] v
 	LEFT OUTER JOIN [Person].[PhoneNumberType] pnt
 	ON pnt.[PhoneNumberTypeID] = pp.[PhoneNumberTypeID];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Vendor (company) names  and the names of vendor employees to contact.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Purchasing',
-	@level1type = 'VIEW',
-	@level1name = N'vVendorWithContacts'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Vendor (company) names  and the names of vendor employees to contact.', @level0type = N'SCHEMA', @level0name = N'Purchasing', @level1type = N'VIEW', @level1name = N'vVendorWithContacts';
 GO

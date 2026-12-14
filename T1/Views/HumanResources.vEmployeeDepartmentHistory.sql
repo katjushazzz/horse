@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [HumanResources].[vEmployeeDepartmentHistory] 
 AS 
 SELECT 
@@ -25,11 +28,6 @@ FROM [HumanResources].[Employee] e
     INNER JOIN [HumanResources].[Shift] s
     ON s.[ShiftID] = edh.[ShiftID];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Returns employee name and current and previous departments.',
-	@level0type = 'SCHEMA',
-	@level0name = N'HumanResources',
-	@level1type = 'VIEW',
-	@level1name = N'vEmployeeDepartmentHistory'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Returns employee name and current and previous departments.', @level0type = N'SCHEMA', @level0name = N'HumanResources', @level1type = N'VIEW', @level1name = N'vEmployeeDepartmentHistory';
 GO

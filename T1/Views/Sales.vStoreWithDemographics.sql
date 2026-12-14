@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Sales].[vStoreWithDemographics] AS 
 SELECT 
     s.[BusinessEntityID] 
@@ -27,11 +30,6 @@ SELECT
         (/StoreSurvey/NumberEmployees)[1]', 'integer') AS [NumberEmployees] 
 FROM [Sales].[Store] s;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Stores (including demographics) that sell Adventure Works Cycles products to consumers.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'VIEW',
-	@level1name = N'vStoreWithDemographics'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Stores (including demographics) that sell Adventure Works Cycles products to consumers.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'VIEW', @level1name = N'vStoreWithDemographics';
 GO

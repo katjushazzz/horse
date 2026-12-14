@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE FUNCTION [dbo].[ufnGetProductStandardCost](@ProductID [int], @OrderDate [datetime])
 RETURNS [money] 
 AS 
@@ -18,31 +21,6 @@ BEGIN
     RETURN @StandardCost;
 END;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Scalar function returning the standard cost for a given product on a particular order date.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetProductStandardCost'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the scalar function ufnGetProductStandardCost. Enter a valid ProductID from the Production.Product table.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetProductStandardCost',
-	@level2type = 'PARAMETER',
-	@level2name = N'@ProductID'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the scalar function ufnGetProductStandardCost. Enter a valid order date.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetProductStandardCost',
-	@level2type = 'PARAMETER',
-	@level2name = N'@OrderDate'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Scalar function returning the standard cost for a given product on a particular order date.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'FUNCTION', @level1name = N'ufnGetProductStandardCost';
 GO

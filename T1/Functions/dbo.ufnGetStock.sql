@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE FUNCTION [dbo].[ufnGetStock](@ProductID [int])
 RETURNS [int] 
 AS 
@@ -19,21 +22,6 @@ BEGIN
     RETURN @ret
 END;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Scalar function returning the quantity of inventory in LocationID 6 (Miscellaneous Storage)for a specified ProductID.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetStock'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the scalar function ufnGetStock. Enter a valid ProductID from the Production.ProductInventory table.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetStock',
-	@level2type = 'PARAMETER',
-	@level2name = N'@ProductID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Scalar function returning the quantity of inventory in LocationID 6 (Miscellaneous Storage)for a specified ProductID.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'FUNCTION', @level1name = N'ufnGetStock';
 GO

@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE FUNCTION [dbo].[ufnLeadingZeros](
     @Value int
 ) 
@@ -16,21 +19,6 @@ BEGIN
     RETURN (@ReturnValue);
 END;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Scalar function used by the Sales.Customer table to help set the account number.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnLeadingZeros'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the scalar function ufnLeadingZeros. Enter a valid integer.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnLeadingZeros',
-	@level2type = 'PARAMETER',
-	@level2name = N'@Value'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Scalar function used by the Sales.Customer table to help set the account number.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'FUNCTION', @level1name = N'ufnLeadingZeros';
 GO

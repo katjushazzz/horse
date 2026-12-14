@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Sales].[vPersonDemographics] 
 AS 
 SELECT 
@@ -34,11 +37,6 @@ CROSS APPLY p.[Demographics].nodes(N'declare default element namespace "http://s
     /IndividualSurvey') AS [IndividualSurvey](ref) 
 WHERE [Demographics] IS NOT NULL;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Displays the content from each element in the xml column Demographics for each customer in the Person.Person table.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'VIEW',
-	@level1name = N'vPersonDemographics'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Displays the content from each element in the xml column Demographics for each customer in the Person.Person table.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'VIEW', @level1name = N'vPersonDemographics';
 GO

@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE PROCEDURE [dbo].[uspGetBillOfMaterials]
     @StartProductID [int],
     @CheckDate [datetime]
@@ -38,31 +41,6 @@ BEGIN
     OPTION (MAXRECURSION 25) 
 END;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Stored procedure using a recursive query to return a multi-level bill of material for the specified ProductID.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'PROCEDURE',
-	@level1name = N'uspGetBillOfMaterials'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the stored procedure uspGetBillOfMaterials. Enter a valid ProductID from the Production.Product table.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'PROCEDURE',
-	@level1name = N'uspGetBillOfMaterials',
-	@level2type = 'PARAMETER',
-	@level2name = N'@StartProductID'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the stored procedure uspGetBillOfMaterials used to eliminate components not used after that date. Enter a valid date.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'PROCEDURE',
-	@level1name = N'uspGetBillOfMaterials',
-	@level2type = 'PARAMETER',
-	@level2name = N'@CheckDate'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Stored procedure using a recursive query to return a multi-level bill of material for the specified ProductID.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'PROCEDURE', @level1name = N'uspGetBillOfMaterials';
 GO

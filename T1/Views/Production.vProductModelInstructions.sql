@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Production].[vProductModelInstructions] 
 AS 
 SELECT 
@@ -22,11 +25,6 @@ CROSS APPLY [Instructions].nodes(N'declare default element namespace "http://sch
 CROSS APPLY [MfgInstructions].ref.nodes('declare default element namespace "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/ProductModelManuInstructions"; 
     step') Steps(ref);
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Displays the content from each element in the xml column Instructions for each product in the Production.ProductModel table that has manufacturing instructions.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'VIEW',
-	@level1name = N'vProductModelInstructions'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Displays the content from each element in the xml column Instructions for each product in the Production.ProductModel table that has manufacturing instructions.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'VIEW', @level1name = N'vProductModelInstructions';
 GO

@@ -1,7 +1,10 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
 
-CREATE TABLE [Production].[TransactionHistoryArchive] (
+CREATE TABLE [Production].[TransactionHistoryArchive]
+(
 	[TransactionID] int NOT NULL,
 	[ProductID] int NOT NULL,
 	[ReferenceOrderID] int NOT NULL,
@@ -11,142 +14,37 @@ CREATE TABLE [Production].[TransactionHistoryArchive] (
 	[Quantity] int NOT NULL,
 	[ActualCost] money NOT NULL,
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_TransactionHistoryArchive_ModifiedDate] DEFAULT (getdate()),
-	CONSTRAINT [PK_TransactionHistoryArchive_TransactionID] PRIMARY KEY([TransactionID]) WITH (FILLFACTOR=100) ON [PRIMARY],
-	CONSTRAINT [CK_TransactionHistoryArchive_TransactionType] CHECK ((upper([TransactionType])='P' OR upper([TransactionType])='S' OR upper([TransactionType])='W'))
-) ON [PRIMARY]
-CREATE INDEX [IX_TransactionHistoryArchive_ProductID]
- ON [Production].[TransactionHistoryArchive] ([ProductID])
-ON [PRIMARY]
+	CONSTRAINT [PK_TransactionHistoryArchive_TransactionID] PRIMARY KEY ([TransactionID]),
+	CONSTRAINT [CK_TransactionHistoryArchive_TransactionType] CHECK (upper([TransactionType])='P' OR upper([TransactionType])='S' OR upper([TransactionType])='W')
+) ON [PRIMARY];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Nonclustered index.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'INDEX',
-	@level2name = N'IX_TransactionHistoryArchive_ProductID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Transactions for previous years.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive';
 GO
-CREATE INDEX [IX_TransactionHistoryArchive_ReferenceOrderID_ReferenceOrderLineID]
- ON [Production].[TransactionHistoryArchive] ([ReferenceOrderID], [ReferenceOrderLineID])
-ON [PRIMARY]
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Primary key for TransactionHistoryArchive records.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'TransactionID';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Nonclustered index.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'INDEX',
-	@level2name = N'IX_TransactionHistoryArchive_ReferenceOrderID_ReferenceOrderLineID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Product identification number. Foreign key to Product.ProductID.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'ProductID';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Transactions for previous years.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Purchase order, sales order, or work order identification number.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'ReferenceOrderID';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Primary key for TransactionHistoryArchive records.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'TransactionID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Line number associated with the purchase order, sales order, or work order.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'ReferenceOrderLineID';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Product identification number. Foreign key to Product.ProductID.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'ProductID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Date and time of the transaction.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'TransactionDate';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Purchase order, sales order, or work order identification number.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'ReferenceOrderID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'W = Work Order, S = Sales Order, P = Purchase Order', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'TransactionType';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Line number associated with the purchase order, sales order, or work order.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'ReferenceOrderLineID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Product quantity.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'Quantity';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Date and time of the transaction.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'TransactionDate'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Product cost.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'ActualCost';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'W = Work Order, S = Sales Order, P = Purchase Order',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'TransactionType'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Product quantity.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'Quantity'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Product cost.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'ActualCost'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Date and time the record was last updated.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'COLUMN',
-	@level2name = N'ModifiedDate'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Clustered index created by a primary key constraint.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'TransactionHistoryArchive',
-	@level2type = 'INDEX',
-	@level2name = N'PK_TransactionHistoryArchive_TransactionID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Date and time the record was last updated.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'TransactionHistoryArchive', @level2type = N'COLUMN', @level2name = N'ModifiedDate';
 GO

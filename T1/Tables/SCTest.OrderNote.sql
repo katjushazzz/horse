@@ -1,0 +1,11 @@
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+CREATE TABLE [SCTest].[OrderNote]
+(
+	[OrderNoteID] int IDENTITY(1, 1) NOT NULL,
+	[Note] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	CONSTRAINT [PK_SCTest_OrderNote] PRIMARY KEY ([OrderNoteID])
+) ON [PRIMARY];

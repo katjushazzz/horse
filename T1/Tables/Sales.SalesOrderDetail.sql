@@ -1,10 +1,13 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
 
-CREATE TABLE [Sales].[SalesOrderDetail] (
+CREATE TABLE [Sales].[SalesOrderDetail]
+(
 	[SalesOrderID] int NOT NULL,
-	[SalesOrderDetailID] int IDENTITY(1, 1),
-	[CarrierTrackingNumber] nvarchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS,
+	[SalesOrderDetailID] int IDENTITY(1, 1) NOT NULL,
+	[CarrierTrackingNumber] nvarchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 	[OrderQty] smallint NOT NULL,
 	[ProductID] int NOT NULL,
 	[SpecialOfferID] int NOT NULL,
@@ -13,260 +16,47 @@ CREATE TABLE [Sales].[SalesOrderDetail] (
 	[LineTotal] AS (isnull(([UnitPrice]*((1.0)-[UnitPriceDiscount]))*[OrderQty],(0.0))),
 	[rowguid] uniqueidentifier NOT NULL CONSTRAINT [DF_SalesOrderDetail_rowguid] DEFAULT (newid()) ROWGUIDCOL,
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_SalesOrderDetail_ModifiedDate] DEFAULT (getdate()),
-	CONSTRAINT [PK_SalesOrderDetail_SalesOrderID_SalesOrderDetailID] PRIMARY KEY([SalesOrderID], [SalesOrderDetailID]) WITH (FILLFACTOR=100) ON [PRIMARY],
-	CONSTRAINT [FK_SalesOrderDetail_SalesOrderHeader_SalesOrderID] FOREIGN KEY ([SalesOrderID])
-		REFERENCES [Sales].[SalesOrderHeader] ([SalesOrderID])
-	 ON DELETE CASCADE,
-	CONSTRAINT [FK_SalesOrderDetail_SpecialOfferProduct_SpecialOfferIDProductID] FOREIGN KEY ([SpecialOfferID], [ProductID])
-		REFERENCES [Sales].[SpecialOfferProduct] ([SpecialOfferID], [ProductID])
-	,
-	CONSTRAINT [CK_SalesOrderDetail_OrderQty] CHECK (([OrderQty]>(0))),
-	CONSTRAINT [CK_SalesOrderDetail_UnitPrice] CHECK (([UnitPrice]>=(0.00))),
-	CONSTRAINT [CK_SalesOrderDetail_UnitPriceDiscount] CHECK (([UnitPriceDiscount]>=(0.00)))
-) ON [PRIMARY]
-CREATE UNIQUE INDEX [AK_SalesOrderDetail_rowguid]
- ON [Sales].[SalesOrderDetail] ([rowguid])
-ON [PRIMARY]
+	CONSTRAINT [PK_SalesOrderDetail_SalesOrderID_SalesOrderDetailID] PRIMARY KEY ([SalesOrderID], [SalesOrderDetailID]),
+	CONSTRAINT [CK_SalesOrderDetail_OrderQty] CHECK ([OrderQty]>(0)),
+	CONSTRAINT [CK_SalesOrderDetail_UnitPrice] CHECK ([UnitPrice]>=(0.00)),
+	CONSTRAINT [CK_SalesOrderDetail_UnitPriceDiscount] CHECK ([UnitPriceDiscount]>=(0.00)),
+	CONSTRAINT [FK_SalesOrderDetail_SalesOrderHeader_SalesOrderID] FOREIGN KEY ([SalesOrderID]) REFERENCES [Sales].[SalesOrderHeader] ([SalesOrderID]) ON DELETE CASCADE,
+	CONSTRAINT [FK_SalesOrderDetail_SpecialOfferProduct_SpecialOfferIDProductID] FOREIGN KEY ([SpecialOfferID], [ProductID]) REFERENCES [Sales].[SpecialOfferProduct] ([SpecialOfferID], [ProductID])
+) ON [PRIMARY];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Unique nonclustered index. Used to support replication samples.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'INDEX',
-	@level2name = N'AK_SalesOrderDetail_rowguid'
-GO
-CREATE INDEX [IX_SalesOrderDetail_ProductID]
- ON [Sales].[SalesOrderDetail] ([ProductID])
-ON [PRIMARY]
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Nonclustered index.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'INDEX',
-	@level2name = N'IX_SalesOrderDetail_ProductID'
-GO
-CREATE STATISTICS [_WA_Sys_00000006_6BE40491]
-ON [Sales].[SalesOrderDetail] ([SpecialOfferID])
 
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Individual products associated with a specific sales order. See SalesOrderHeader.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail';
 GO
-CREATE TRIGGER [iduSalesOrderDetail] ON [Sales].[SalesOrderDetail] 
-AFTER INSERT, DELETE, UPDATE AS 
-BEGIN
-    DECLARE @Count int;
 
-    SET @Count = @@ROWCOUNT;
-    IF @Count = 0 
-        RETURN;
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Primary key. Foreign key to SalesOrderHeader.SalesOrderID.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'SalesOrderID';
+GO
 
-    SET NOCOUNT ON;
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Primary key. One incremental unique number per product sold.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'SalesOrderDetailID';
+GO
 
-    BEGIN TRY
-        -- If inserting or updating these columns
-        IF UPDATE([ProductID]) OR UPDATE([OrderQty]) OR UPDATE([UnitPrice]) OR UPDATE([UnitPriceDiscount]) 
-        -- Insert record into TransactionHistory
-        BEGIN
-            INSERT INTO [Production].[TransactionHistory]
-                ([ProductID]
-                ,[ReferenceOrderID]
-                ,[ReferenceOrderLineID]
-                ,[TransactionType]
-                ,[TransactionDate]
-                ,[Quantity]
-                ,[ActualCost])
-            SELECT 
-                inserted.[ProductID]
-                ,inserted.[SalesOrderID]
-                ,inserted.[SalesOrderDetailID]
-                ,'S'
-                ,GETDATE()
-                ,inserted.[OrderQty]
-                ,inserted.[UnitPrice]
-            FROM inserted 
-                INNER JOIN [Sales].[SalesOrderHeader] 
-                ON inserted.[SalesOrderID] = [Sales].[SalesOrderHeader].[SalesOrderID];
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Shipment tracking number supplied by the shipper.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'CarrierTrackingNumber';
+GO
 
-            UPDATE [Person].[Person] 
-            SET [Demographics].modify('declare default element namespace 
-                "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey"; 
-                replace value of (/IndividualSurvey/TotalPurchaseYTD)[1] 
-                with data(/IndividualSurvey/TotalPurchaseYTD)[1] + sql:column ("inserted.LineTotal")') 
-            FROM inserted 
-                INNER JOIN [Sales].[SalesOrderHeader] AS SOH
-                ON inserted.[SalesOrderID] = SOH.[SalesOrderID] 
-                INNER JOIN [Sales].[Customer] AS C
-                ON SOH.[CustomerID] = C.[CustomerID]
-            WHERE C.[PersonID] = [Person].[Person].[BusinessEntityID];
-        END;
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Quantity ordered per product.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'OrderQty';
+GO
 
-        -- Update SubTotal in SalesOrderHeader record. Note that this causes the 
-        -- SalesOrderHeader trigger to fire which will update the RevisionNumber.
-        UPDATE [Sales].[SalesOrderHeader]
-        SET [Sales].[SalesOrderHeader].[SubTotal] = 
-            (SELECT SUM([Sales].[SalesOrderDetail].[LineTotal])
-                FROM [Sales].[SalesOrderDetail]
-                WHERE [Sales].[SalesOrderHeader].[SalesOrderID] = [Sales].[SalesOrderDetail].[SalesOrderID])
-        WHERE [Sales].[SalesOrderHeader].[SalesOrderID] IN (SELECT inserted.[SalesOrderID] FROM inserted);
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Product sold to customer. Foreign key to Product.ProductID.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'ProductID';
+GO
 
-        UPDATE [Person].[Person] 
-        SET [Demographics].modify('declare default element namespace 
-            "http://schemas.microsoft.com/sqlserver/2004/07/adventure-works/IndividualSurvey"; 
-            replace value of (/IndividualSurvey/TotalPurchaseYTD)[1] 
-            with data(/IndividualSurvey/TotalPurchaseYTD)[1] - sql:column("deleted.LineTotal")') 
-        FROM deleted 
-            INNER JOIN [Sales].[SalesOrderHeader] 
-            ON deleted.[SalesOrderID] = [Sales].[SalesOrderHeader].[SalesOrderID] 
-            INNER JOIN [Sales].[Customer]
-            ON [Sales].[Customer].[CustomerID] = [Sales].[SalesOrderHeader].[CustomerID]
-        WHERE [Sales].[Customer].[PersonID] = [Person].[Person].[BusinessEntityID];
-    END TRY
-    BEGIN CATCH
-        EXECUTE [dbo].[uspPrintError];
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Promotional code. Foreign key to SpecialOffer.SpecialOfferID.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'SpecialOfferID';
+GO
 
-        -- Rollback any active or uncommittable transactions before
-        -- inserting information in the ErrorLog
-        IF @@TRANCOUNT > 0
-        BEGIN
-            ROLLBACK TRANSACTION;
-        END
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Selling price of a single product.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'UnitPrice';
+GO
 
-        EXECUTE [dbo].[uspLogError];
-    END CATCH;
-END;
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Discount amount.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'UnitPriceDiscount';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Individual products associated with a specific sales order. See SalesOrderHeader.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Per product subtotal. Computed as UnitPrice * (1 - UnitPriceDiscount) * OrderQty.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'LineTotal';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Primary key. Foreign key to SalesOrderHeader.SalesOrderID.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'SalesOrderID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'rowguid';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Primary key. One incremental unique number per product sold.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'SalesOrderDetailID'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Shipment tracking number supplied by the shipper.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'CarrierTrackingNumber'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Quantity ordered per product.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'OrderQty'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Product sold to customer. Foreign key to Product.ProductID.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'ProductID'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Promotional code. Foreign key to SpecialOffer.SpecialOfferID.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'SpecialOfferID'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Selling price of a single product.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'UnitPrice'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Discount amount.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'UnitPriceDiscount'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Per product subtotal. Computed as UnitPrice * (1 - UnitPriceDiscount) * OrderQty.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'LineTotal'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'rowguid'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Date and time the record was last updated.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'COLUMN',
-	@level2name = N'ModifiedDate'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Clustered index created by a primary key constraint.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'TABLE',
-	@level1name = N'SalesOrderDetail',
-	@level2type = 'INDEX',
-	@level2name = N'PK_SalesOrderDetail_SalesOrderID_SalesOrderDetailID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Date and time the record was last updated.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SalesOrderDetail', @level2type = N'COLUMN', @level2name = N'ModifiedDate';
 GO

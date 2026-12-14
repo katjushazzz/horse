@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE FUNCTION [dbo].[ufnGetSalesOrderStatusText](@Status [tinyint])
 RETURNS [nvarchar](15) 
 AS 
@@ -22,21 +25,6 @@ BEGIN
     RETURN @ret
 END;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Scalar function returning the text representation of the Status column in the SalesOrderHeader table.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetSalesOrderStatusText'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Input parameter for the scalar function ufnGetSalesOrderStatusText. Enter a valid integer.',
-	@level0type = 'SCHEMA',
-	@level0name = N'dbo',
-	@level1type = 'FUNCTION',
-	@level1name = N'ufnGetSalesOrderStatusText',
-	@level2type = 'PARAMETER',
-	@level2name = N'@Status'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Scalar function returning the text representation of the Status column in the SalesOrderHeader table.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'FUNCTION', @level1name = N'ufnGetSalesOrderStatusText';
 GO

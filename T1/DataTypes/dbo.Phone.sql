@@ -1,2 +1,1 @@
-CREATE TYPE [dbo].[Phone]
-FROM nvarchar(25) NULL
+CREATE TYPE [dbo].[Phone] FROM nvarchar(25) NULL;

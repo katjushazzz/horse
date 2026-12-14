@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [HumanResources].[vEmployeeDepartment] 
 AS 
 SELECT 
@@ -23,11 +26,6 @@ FROM [HumanResources].[Employee] e
     ON edh.[DepartmentID] = d.[DepartmentID] 
 WHERE edh.EndDate IS NULL
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Returns employee name, title, and current department.',
-	@level0type = 'SCHEMA',
-	@level0name = N'HumanResources',
-	@level1type = 'VIEW',
-	@level1name = N'vEmployeeDepartment'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Returns employee name, title, and current department.', @level0type = N'SCHEMA', @level0name = N'HumanResources', @level1type = N'VIEW', @level1name = N'vEmployeeDepartment';
 GO

@@ -1,6 +1,9 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
 GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
 CREATE VIEW [Sales].[vIndividualCustomer] 
 AS 
 SELECT 
@@ -43,11 +46,6 @@ FROM [Person].[Person] p
 	ON pnt.[PhoneNumberTypeID] = pp.[PhoneNumberTypeID]
 WHERE c.StoreID IS NULL;
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Individual customers (names and addresses) that purchase Adventure Works Cycles products online.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Sales',
-	@level1type = 'VIEW',
-	@level1name = N'vIndividualCustomer'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Individual customers (names and addresses) that purchase Adventure Works Cycles products online.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'VIEW', @level1name = N'vIndividualCustomer';
 GO

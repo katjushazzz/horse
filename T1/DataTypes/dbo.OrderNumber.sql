@@ -1,2 +1,1 @@
-CREATE TYPE [dbo].[OrderNumber]
-FROM nvarchar(25) NULL
+CREATE TYPE [dbo].[OrderNumber] FROM nvarchar(25) NULL;

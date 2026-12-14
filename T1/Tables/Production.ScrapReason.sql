@@ -1,71 +1,25 @@
-SET ANSI_NULLS ON
-SET QUOTED_IDENTIFIER ON
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
 
-CREATE TABLE [Production].[ScrapReason] (
-	[ScrapReasonID] smallint IDENTITY(1, 1),
-	[Name] [dbo].[Name] NOT NULL,
+CREATE TABLE [Production].[ScrapReason]
+(
+	[ScrapReasonID] smallint NOT NULL,
+	[Name] [dbo].Name COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_ScrapReason_ModifiedDate] DEFAULT (getdate()),
-	CONSTRAINT [PK_ScrapReason_ScrapReasonID] PRIMARY KEY([ScrapReasonID]) WITH (FILLFACTOR=100) ON [PRIMARY]
-) ON [PRIMARY]
-CREATE UNIQUE INDEX [AK_ScrapReason_Name]
- ON [Production].[ScrapReason] ([Name])
-ON [PRIMARY]
+	CONSTRAINT [PK_ScrapReason_ScrapReasonID] PRIMARY KEY ([ScrapReasonID])
+) ON [PRIMARY];
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Unique nonclustered index.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'ScrapReason',
-	@level2type = 'INDEX',
-	@level2name = N'AK_ScrapReason_Name'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Manufacturing failure reasons lookup table.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ScrapReason';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Manufacturing failure reasons lookup table.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'ScrapReason'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Primary key for ScrapReason records.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ScrapReason', @level2type = N'COLUMN', @level2name = N'ScrapReasonID';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Primary key for ScrapReason records.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'ScrapReason',
-	@level2type = 'COLUMN',
-	@level2name = N'ScrapReasonID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Failure description.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ScrapReason', @level2type = N'COLUMN', @level2name = N'Name';
 GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Failure description.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'ScrapReason',
-	@level2type = 'COLUMN',
-	@level2name = N'Name'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Date and time the record was last updated.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'ScrapReason',
-	@level2type = 'COLUMN',
-	@level2name = N'ModifiedDate'
-GO
-EXECUTE [sp_addextendedproperty]
-	@name = N'MS_Description',
-	@value = N'Clustered index created by a primary key constraint.',
-	@level0type = 'SCHEMA',
-	@level0name = N'Production',
-	@level1type = 'TABLE',
-	@level1name = N'ScrapReason',
-	@level2type = 'INDEX',
-	@level2name = N'PK_ScrapReason_ScrapReasonID'
+
+EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Date and time the record was last updated.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ScrapReason', @level2type = N'COLUMN', @level2name = N'ModifiedDate';
 GO
