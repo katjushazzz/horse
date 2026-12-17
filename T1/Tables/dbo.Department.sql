@@ -11,6 +11,8 @@ CREATE TABLE [dbo].[Department]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_Department_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_Department_DepartmentID] PRIMARY KEY ([DepartmentID])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_Department_Name] ON [dbo].[Department] ([Name]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Lookup table containing the departments within the Adventure Works Cycles company.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'Department';
