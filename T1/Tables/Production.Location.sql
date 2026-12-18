@@ -14,6 +14,8 @@ CREATE TABLE [Production].[Location]
 	CONSTRAINT [CK_Location_CostRate] CHECK ([CostRate]>=(0.00)),
 	CONSTRAINT [CK_Location_Availability] CHECK ([Availability]>=(0.00))
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_Location_Name] ON [Production].[Location] ([Name]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Product inventory and manufacturing locations.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'Location';

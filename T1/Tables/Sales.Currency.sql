@@ -10,6 +10,8 @@ CREATE TABLE [Sales].[Currency]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_Currency_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_Currency_CurrencyCode] PRIMARY KEY ([CurrencyCode])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_Currency_Name] ON [Sales].[Currency] ([Name]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Lookup table containing standard ISO currencies.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'Currency';

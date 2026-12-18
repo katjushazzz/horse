@@ -10,6 +10,8 @@ CREATE TABLE [Production].[Culture]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_Culture_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_Culture_CultureID] PRIMARY KEY ([CultureID])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_Culture_Name] ON [Production].[Culture] ([Name]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Lookup table containing the languages in which some AdventureWorks data is stored.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'Culture';

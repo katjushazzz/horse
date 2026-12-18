@@ -13,6 +13,8 @@ CREATE TABLE [Sales].[CreditCard]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_CreditCard_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_CreditCard_CreditCardID] PRIMARY KEY ([CreditCardID])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_CreditCard_CardNumber] ON [Sales].[CreditCard] ([CardNumber]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Customer credit card information.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'CreditCard';

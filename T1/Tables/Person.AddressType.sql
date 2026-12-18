@@ -11,6 +11,9 @@ CREATE TABLE [Person].[AddressType]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_AddressType_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_AddressType_AddressTypeID] PRIMARY KEY ([AddressTypeID])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_AddressType_Name] ON [Person].[AddressType] ([Name]);
+CREATE UNIQUE NONCLUSTERED INDEX [AK_AddressType_rowguid] ON [Person].[AddressType] ([rowguid]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Types of addresses stored in the Address table. ', @level0type = N'SCHEMA', @level0name = N'Person', @level1type = N'TABLE', @level1name = N'AddressType';

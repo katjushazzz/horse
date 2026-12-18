@@ -23,5 +23,8 @@ FROM [Production].[Product] p
     ON pmx.[ProductDescriptionID] = pd.[ProductDescriptionID];
 GO
 
+CREATE UNIQUE CLUSTERED INDEX [IX_vProductAndDescription] ON [Production].[vProductAndDescription] ([CultureID], [ProductID]);
+GO
+
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Product names and descriptions. Product descriptions are provided in multiple languages.', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'VIEW', @level1name = N'vProductAndDescription';
 GO

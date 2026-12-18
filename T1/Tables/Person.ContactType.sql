@@ -10,6 +10,8 @@ CREATE TABLE [Person].[ContactType]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_ContactType_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_ContactType_ContactTypeID] PRIMARY KEY ([ContactTypeID])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_ContactType_Name] ON [Person].[ContactType] ([Name]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Lookup table containing the types of business entity contacts.', @level0type = N'SCHEMA', @level0name = N'Person', @level1type = N'TABLE', @level1name = N'ContactType';

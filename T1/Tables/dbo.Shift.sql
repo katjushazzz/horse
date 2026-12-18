@@ -12,6 +12,9 @@ CREATE TABLE [dbo].[Shift]
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_Shift_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_Shift_ShiftID] PRIMARY KEY ([ShiftID])
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_Shift_Name] ON [dbo].[Shift] ([Name]);
+CREATE UNIQUE NONCLUSTERED INDEX [AK_Shift_StartTime_EndTime] ON [dbo].[Shift] ([StartTime], [EndTime]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Work shift lookup table.', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'Shift';
