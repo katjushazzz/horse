@@ -22,6 +22,8 @@ CREATE TABLE [Sales].[SpecialOffer]
 	CONSTRAINT [CK_SpecialOffer_MinQty] CHECK ([MinQty]>=(0)),
 	CONSTRAINT [CK_SpecialOffer_MaxQty] CHECK ([MaxQty]>=(0))
 ) ON [PRIMARY];
+
+CREATE UNIQUE NONCLUSTERED INDEX [AK_SpecialOffer_rowguid] ON [Sales].[SpecialOffer] ([rowguid]);
 GO
 
 EXEC sys.sp_addextendedproperty @name = N'MS_Description', @value = N'Sale discounts lookup table.', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SpecialOffer';
