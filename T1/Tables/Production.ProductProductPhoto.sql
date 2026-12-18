@@ -10,8 +10,7 @@ CREATE TABLE [Production].[ProductProductPhoto]
 	[Primary] [dbo].Flag NOT NULL CONSTRAINT [DF_ProductProductPhoto_Primary] DEFAULT ((0)),
 	[ModifiedDate] datetime NOT NULL CONSTRAINT [DF_ProductProductPhoto_ModifiedDate] DEFAULT (getdate()),
 	CONSTRAINT [PK_ProductProductPhoto_ProductID_ProductPhotoID] PRIMARY KEY ([ProductID], [ProductPhotoID]),
-	CONSTRAINT [FK_ProductProductPhoto_Product_ProductID] FOREIGN KEY ([ProductID]) REFERENCES [Production].[Product] ([ProductID]),
-	CONSTRAINT [FK_ProductProductPhoto_ProductPhoto_ProductPhotoID] FOREIGN KEY ([ProductPhotoID]) REFERENCES [Production].[ProductPhoto] ([ProductPhotoID])
+	CONSTRAINT [FK_ProductProductPhoto_Product_ProductID] FOREIGN KEY ([ProductID]) REFERENCES [Production].[Product] ([ProductID])
 ) ON [PRIMARY];
 GO
 
