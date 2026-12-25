@@ -1,0 +1,2 @@
+CREATE FUNCTION QUEST_DEV."CALCULATE_SQUARE" (p_num IN NUMBER) RETURN NUMBER AS
+LANGUAGE JAVA NAME 'SquareCalculator.calculateSquare(int) return int';
